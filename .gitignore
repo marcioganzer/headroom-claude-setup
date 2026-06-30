@@ -1,0 +1,6 @@
+.env
+data/
+workspace/node_modules/
+workspace/__pycache__/
+*.log
+.DS_Store

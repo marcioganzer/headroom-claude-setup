@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  headroom-claude:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: headroom-claude:local
+    container_name: headroom-claude
+    env_file:
+      - .env
+    environment:
+      - HEADROOM_PORT=${HEADROOM_PORT:-8787}
+      # O Claude dentro do container sempre fala com o proxy local do Headroom,
+      # que por sua vez encaminha pra Anthropic usando a API_KEY/AUTH_TOKEN reais.
+      - ANTHROPIC_BASE_URL=http://localhost:${HEADROOM_PORT:-8787}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - ANTHROPIC_AUTH_TOKEN=${ANTHROPIC_AUTH_TOKEN}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-sonnet-4-6}
+      - HEADROOM_ANTHROPIC_API_URL=${HEADROOM_ANTHROPIC_API_URL:-https://api.anthropic.com}
+      - HEADROOM_OPENAI_API_URL=${HEADROOM_OPENAI_API_URL:-https://api.openai.com}
+      - HEADROOM_VERTEX_API_URL=${HEADROOM_VERTEX_API_URL:-https://us-central1-aiplatform.googleapis.com}
+    ports:
+      - "8787:8787"
+    volumes:
+      # Código do projeto que o Claude vai ler/editar
+      - ./workspace:/workspace
+      # Persistência de config/credenciais do Claude Code entre execuções
+      - ./data/claude:/home/devuser/.claude
+      # Persistência de config/memória do Headroom (cache, learn, etc.)
+      - ./data/headroom:/home/devuser/.headroom
+    # Modo padrão: sobe só o proxy. Troque para "shell" ou "wrap" via `command:` ou no `docker compose run`.
+    command: ["proxy"]
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8787/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

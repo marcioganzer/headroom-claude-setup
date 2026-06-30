@@ -1,0 +1,89 @@
+/* ───────────────────── Cyberpunk Theme ───────────────────── */
+
+body {
+  background: #0e0e10;
+  color: #f5f5ff;
+  font-family: 'Orbitron', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+.calculator {
+  background: #1e1e28;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #00ffcc, 0 0 40px #00ffcc, inset 0 0 5px #00ffcc;
+  padding: 20px;
+  width: 260px;
+}
+
+.display {
+  background: #111122;
+  color: #00ffcc;
+  border-radius: 6px;
+  padding: 15px;
+  font-size: 2.4rem;
+  text-align: right;
+  margin-bottom: 10px;
+  font-weight: 700;
+  overflow-x: auto;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.key {
+  background: #2e2e38;
+  color: #f5f5ff;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.4rem;
+  padding: 14px 0;
+  cursor: pointer;
+  transition: transform 0.08s, box-shadow 0.1s;
+  position: relative;
+}
+
+.key::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #4e4e64;
+  opacity: 0;
+  transition: opacity 0.15s;
+  border-radius: 4px;
+}
+
+.key:active::after {
+  opacity: 0.25;
+}
+
+.operator {
+  background: #ff4d4d;
+  color: #fff;
+}
+.operator:active {
+  background: #ff0000;
+}
+
+.equal {
+  background: #00ffcc;
+  color: #000;
+  grid-column: span 1;
+}
+.equal:active {
+  background: #00e6b3;
+}
+
+.clear {
+  background: #777;
+}
+.clear:active {
+  background: #444;
+}
